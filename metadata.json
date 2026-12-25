@@ -1,0 +1,6 @@
+{
+  "name": "Notification Debugger",
+  "description": "Developer tool to construct, customize, and test Android notifications across channels, styles, progress indicators, and actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

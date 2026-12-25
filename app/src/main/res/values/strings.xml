@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Notification Debugger</string>
+
+    <!-- Notification Channels -->
+    <string name="channel_high_name">High Importance</string>
+    <string name="channel_high_desc">Heads-up notifications with sound and peeking.</string>
+    <string name="channel_default_name">Default Importance</string>
+    <string name="channel_default_desc">Standard notifications shown in shade with default alert.</string>
+    <string name="channel_low_name">Low Importance</string>
+    <string name="channel_low_desc">Silent notifications without sound or heads-up.</string>
+
+    <!-- Permission & Actions -->
+    <string name="perm_banner_title">Notification permission required</string>
+    <string name="perm_banner_body">Android 13+ requires POST_NOTIFICATIONS permission to post test notifications.</string>
+    <string name="perm_grant_action">Grant Permission</string>
+    <string name="perm_rationale_title">Allow Notifications</string>
+    <string name="perm_rationale_body">Notification Debugger needs permission to post customizable notifications so you can inspect how they behave in the status bar, shade, and expanded views.</string>
+    <string name="perm_rationale_confirm">Continue</string>
+    <string name="perm_rationale_settings">Open Settings</string>
+    <string name="perm_rationale_dismiss">Cancel</string>
+    <string name="btn_post_notification">Post Notification</string>
+    <string name="btn_clear_all">Clear All</string>
+    <string name="btn_reset_defaults">Reset</string>
+    <string name="btn_load_preset">Sample</string>
+    <string name="btn_test">Test</string>
+    <string name="nav_normal">Normal</string>
+    <string name="nav_god_mode">God Mode</string>
+</resources>
