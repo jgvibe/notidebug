@@ -22,6 +22,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
 import androidx.core.content.ContextCompat
+import androidx.media.app.NotificationCompat as MediaNotificationCompat
 import com.example.MainActivity
 import com.example.R
 import com.example.model.ChannelOption
@@ -175,6 +176,15 @@ object NotificationHelper {
     }
   }
 
+  /** Android 8+ ignores builder priority; keep it aligned with the chosen channel. */
+  private fun channelPriority(channel: ChannelOption): Int {
+    return when (channel) {
+      ChannelOption.HIGH -> NotificationCompat.PRIORITY_HIGH
+      ChannelOption.DEFAULT -> NotificationCompat.PRIORITY_DEFAULT
+      ChannelOption.LOW -> NotificationCompat.PRIORITY_LOW
+    }
+  }
+
   fun clearAllNotifications(context: Context) {
     NotificationManagerCompat.from(context).cancelAll()
   }
@@ -199,9 +209,7 @@ object NotificationHelper {
         .setContentTitle(config.contentTitle.ifBlank { null })
         .setContentText(config.contentText.ifBlank { null })
         .setSubText(config.subText.ifBlank { null })
-        .setContentInfo(config.contentInfo.ifBlank { null })
-        .setTicker(config.tickerText.ifBlank { null })
-        .setPriority(config.priority.value)
+        .setPriority(channelPriority(config.channel))
         .setVisibility(config.visibility.value)
         .setOngoing(config.ongoing)
         .setAutoCancel(config.autoCancel)
@@ -250,6 +258,7 @@ object NotificationHelper {
     applyStyle(context, builder, config, notificationId, accentColor)
 
     // 7. Add up to three custom action buttons (skip when CallStyle manages its own actions).
+    var mediaActionCount = 0
     if (config.style != NotificationStyleOption.CALL) {
       val actions =
         listOf(config.action1Title, config.action2Title, config.action3Title)
@@ -260,6 +269,7 @@ object NotificationHelper {
         val actionIntent = createActionIntent(context, notificationId, index, title)
         builder.addAction(config.smallIcon.resId, title, actionIntent)
       }
+      mediaActionCount = actions.size
 
       // Provide quick transport controls for basic MediaStyle demonstration if no custom actions.
       if (config.style == NotificationStyleOption.MEDIA && actions.isEmpty()) {
@@ -278,7 +288,25 @@ object NotificationHelper {
           "Next",
           createActionIntent(context, notificationId, 12, "Next"),
         )
+        mediaActionCount = 3
       }
+    }
+
+    // 8. MediaStyle must be applied after actions exist so compact-view indices are valid.
+    if (config.style == NotificationStyleOption.MEDIA) {
+      val mediaStyle = MediaNotificationCompat.MediaStyle()
+      if (mediaActionCount > 0) {
+        val compact = (0 until minOf(3, mediaActionCount)).toList().toIntArray()
+        mediaStyle.setShowActionsInCompactView(*compact)
+      }
+      builder.setStyle(mediaStyle)
+    }
+
+    // 9. CallStyle is demoted on current Android unless it has a full-screen intent
+    // (or a phone-call foreground service). This debugger uses the full-screen intent path.
+    if (config.style == NotificationStyleOption.CALL) {
+      builder.setOngoing(true)
+      builder.setFullScreenIntent(createContentIntent(context, notificationId), true)
     }
 
     return builder.build()
@@ -295,7 +323,7 @@ object NotificationHelper {
       NotificationStyleOption.STANDARD,
       NotificationStyleOption.PROGRESS,
       NotificationStyleOption.MEDIA -> {
-        // No NotificationCompat.Style required; uses core fields (and progress/media hints above).
+        // Standard/Progress use core fields. MediaStyle is applied after actions are added.
       }
 
       NotificationStyleOption.BIG_TEXT -> {

@@ -31,14 +31,6 @@ enum class ChannelOption(
   ),
 }
 
-enum class PriorityOption(val label: String, val value: Int) {
-  MIN("MIN", NotificationCompat.PRIORITY_MIN),
-  LOW("LOW", NotificationCompat.PRIORITY_LOW),
-  DEFAULT("DEFAULT", NotificationCompat.PRIORITY_DEFAULT),
-  HIGH("HIGH", NotificationCompat.PRIORITY_HIGH),
-  MAX("MAX", NotificationCompat.PRIORITY_MAX),
-}
-
 enum class VisibilityOption(val label: String, val value: Int) {
   PUBLIC("Public", NotificationCompat.VISIBILITY_PUBLIC),
   PRIVATE("Private", NotificationCompat.VISIBILITY_PRIVATE),
@@ -107,14 +99,11 @@ data class NotificationConfig(
   val contentTitle: String = "Notification Debugger",
   val contentText: String = "Tap to reopen app or pull down to inspect expanded layout.",
   val subText: String = "debug@device",
-  val contentInfo: String = "DEV",
-  val tickerText: String = "Test notification posted",
   val badgeNumber: String = "",
   val includeLargeIcon: Boolean = true,
   val showWhen: Boolean = true,
   val timestampPreset: TimestampPreset = TimestampPreset.NOW,
   val customWhenOffsetMinutes: String = "",
-  val priority: PriorityOption = PriorityOption.HIGH,
   val visibility: VisibilityOption = VisibilityOption.PUBLIC,
   val ongoing: Boolean = false,
   val autoCancel: Boolean = true,

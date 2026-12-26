@@ -3,6 +3,8 @@
 
     <!-- Required on Android 13 (API 33+) to post notifications -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Lets God Mode CallStyle attach a full-screen intent on Android 14+ -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <application
         android:allowBackup="true"

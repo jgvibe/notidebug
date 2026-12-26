@@ -58,6 +58,8 @@ fun SectionCard(
   icon: ImageVector,
   modifier: Modifier = Modifier,
   badge: String? = null,
+  helpTopic: HelpTopic? = null,
+  onHelp: ((HelpTopic) -> Unit)? = null,
   content: @Composable ColumnScope.() -> Unit,
 ) {
   Surface(
@@ -99,17 +101,25 @@ fun SectionCard(
             color = MaterialTheme.colorScheme.onSurface,
           )
         }
-        if (badge != null) {
-          Surface(
-            shape = RoundedCornerShape(6.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-          ) {
-            Text(
-              text = badge,
-              style = MaterialTheme.typography.labelSmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-              modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            )
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+          if (badge != null) {
+            Surface(
+              shape = RoundedCornerShape(6.dp),
+              color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ) {
+              Text(
+                text = badge,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+              )
+            }
+          }
+          if (helpTopic != null && onHelp != null) {
+            HelpIconButton(topic = helpTopic, onClick = onHelp)
           }
         }
       }
@@ -249,7 +259,7 @@ fun SmallIconPicker(
 ) {
   Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
     Text(
-      text = "Small Icon (setSmallIcon)",
+      text = "Small icon",
       style = MaterialTheme.typography.labelMedium,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -289,7 +299,7 @@ fun AccentColorPicker(
       verticalAlignment = Alignment.CenterVertically,
     ) {
       Text(
-        text = "Accent Color (setColor)",
+        text = "Accent color",
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
